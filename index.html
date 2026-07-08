@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新幹線 駅一覧（東京〜博多）</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1a2233;
+    --muted: #5b6472;
+    --header-bg: #1f4e78;
+    --header-text: #ffffff;
+    --border: #e2e6ec;
+    --row-alt: #f2f6fa;
+    --yes: #1e7b34;
+    --some: #b8860b;
+    --no: #c00000;
+    --accent: #1f4e78;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161f;
+      --card: #1a2030;
+      --text: #e8ecf4;
+      --muted: #9aa4b5;
+      --header-bg: #2a5b8c;
+      --header-text: #ffffff;
+      --border: #2c3446;
+      --row-alt: #202839;
+      --yes: #4caf6a;
+      --some: #e0b84a;
+      --no: #e5686e;
+      --accent: #6fa8dc;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 1rem 3rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Segoe UI", Arial, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 0.25rem;
+    color: var(--accent);
+  }
+  .subtitle { color: var(--muted); margin: 0 0 1.5rem; font-size: 0.95rem; }
+  .legend {
+    display: flex; gap: 1.25rem; flex-wrap: wrap;
+    margin-bottom: 1rem; font-size: 0.85rem; color: var(--muted);
+  }
+  .legend span.mark { font-weight: 700; margin-right: 0.3rem; }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  table { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 0.9rem; }
+  thead th {
+    background: var(--header-bg);
+    color: var(--header-text);
+    text-align: center;
+    padding: 0.65rem 0.5rem;
+    position: sticky; top: 0;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: var(--row-alt); }
+  td.name { font-weight: 600; }
+  td.addr { text-align: left; white-space: normal; min-width: 220px; color: var(--muted); }
+  td.line { text-align: left; white-space: normal; color: var(--muted); font-size: 0.82rem; }
+  td.mark.yes { color: var(--yes); font-weight: 700; }
+  td.mark.some { color: var(--some); font-weight: 700; }
+  td.mark.no { color: var(--no); }
+  footer { margin-top: 1.25rem; font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>新幹線 駅一覧（東京 〜 博多）</h1>
+  <p class="subtitle">東海道新幹線・山陽新幹線 全35駅 ｜ 駅名・住所・緯度経度・のぞみ／ひかり／こだまの停車状況</p>
+  <div class="legend">
+    <div><span class="mark yes">○</span>全列車が停車</div>
+    <div><span class="mark some">△</span>一部の列車のみ停車</div>
+    <div><span class="mark no">×</span>基本的に通過</div>
+  </div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>No</th><th>駅名</th><th>都道府県</th><th>住所</th>
+          <th>緯度</th><th>経度</th>
+          <th>のぞみ</th><th>ひかり</th><th>こだま</th><th>路線</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td class="name">東京</td>
+        <td>東京都</td>
+        <td class="addr">東京都千代田区丸の内一丁目9-1</td>
+        <td class="coord">35.6812</td>
+        <td class="coord">139.7671</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td class="name">品川</td>
+        <td>東京都</td>
+        <td class="addr">東京都港区港南二丁目1-1</td>
+        <td class="coord">35.6285</td>
+        <td class="coord">139.7387</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td class="name">新横浜</td>
+        <td>神奈川県</td>
+        <td class="addr">神奈川県横浜市港北区新横浜三丁目1</td>
+        <td class="coord">35.5075</td>
+        <td class="coord">139.6169</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td class="name">小田原</td>
+        <td>神奈川県</td>
+        <td class="addr">神奈川県小田原市栄町一丁目1-9</td>
+        <td class="coord">35.2560</td>
+        <td class="coord">139.1540</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td class="name">熱海</td>
+        <td>静岡県</td>
+        <td class="addr">静岡県熱海市田原本町11-1</td>
+        <td class="coord">35.0958</td>
+        <td class="coord">139.0783</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td class="name">三島</td>
+        <td>静岡県</td>
+        <td class="addr">静岡県三島市一番町20-1</td>
+        <td class="coord">35.1187</td>
+        <td class="coord">138.9106</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">7</td>
+        <td class="name">新富士</td>
+        <td>静岡県</td>
+        <td class="addr">静岡県富士市鮫島</td>
+        <td class="coord">35.1439</td>
+        <td class="coord">138.6714</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">8</td>
+        <td class="name">静岡</td>
+        <td>静岡県</td>
+        <td class="addr">静岡県静岡市葵区黒金町49</td>
+        <td class="coord">34.9718</td>
+        <td class="coord">138.3892</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">9</td>
+        <td class="name">掛川</td>
+        <td>静岡県</td>
+        <td class="addr">静岡県掛川市南1丁目1</td>
+        <td class="coord">34.7686</td>
+        <td class="coord">137.9993</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">10</td>
+        <td class="name">浜松</td>
+        <td>静岡県</td>
+        <td class="addr">静岡県浜松市中区板屋町</td>
+        <td class="coord">34.7025</td>
+        <td class="coord">137.7346</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">11</td>
+        <td class="name">豊橋</td>
+        <td>愛知県</td>
+        <td class="addr">愛知県豊橋市花田町字西宿</td>
+        <td class="coord">34.7623</td>
+        <td class="coord">137.3814</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">12</td>
+        <td class="name">三河安城</td>
+        <td>愛知県</td>
+        <td class="addr">愛知県安城市三河安城本町一丁目</td>
+        <td class="coord">34.9330</td>
+        <td class="coord">137.0728</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">13</td>
+        <td class="name">名古屋</td>
+        <td>愛知県</td>
+        <td class="addr">愛知県名古屋市中村区名駅一丁目1-4</td>
+        <td class="coord">35.1706</td>
+        <td class="coord">136.8816</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">14</td>
+        <td class="name">岐阜羽島</td>
+        <td>岐阜県</td>
+        <td class="addr">岐阜県羽島市福寿町平方</td>
+        <td class="coord">35.3311</td>
+        <td class="coord">136.7147</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">15</td>
+        <td class="name">米原</td>
+        <td>滋賀県</td>
+        <td class="addr">滋賀県米原市米原</td>
+        <td class="coord">35.3145</td>
+        <td class="coord">136.2900</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">16</td>
+        <td class="name">京都</td>
+        <td>京都府</td>
+        <td class="addr">京都府京都市下京区東塩小路町</td>
+        <td class="coord">34.9858</td>
+        <td class="coord">135.7588</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">17</td>
+        <td class="name">新大阪</td>
+        <td>大阪府</td>
+        <td class="addr">大阪府大阪市淀川区西中島五丁目</td>
+        <td class="coord">34.7332</td>
+        <td class="coord">135.5002</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">東海道新幹線/山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">18</td>
+        <td class="name">新神戸</td>
+        <td>兵庫県</td>
+        <td class="addr">兵庫県神戸市中央区加納町四丁目</td>
+        <td class="coord">34.7025</td>
+        <td class="coord">135.1957</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">19</td>
+        <td class="name">西明石</td>
+        <td>兵庫県</td>
+        <td class="addr">兵庫県明石市小久保一丁目</td>
+        <td class="coord">34.6467</td>
+        <td class="coord">134.9647</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">20</td>
+        <td class="name">姫路</td>
+        <td>兵庫県</td>
+        <td class="addr">兵庫県姫路市駅前町</td>
+        <td class="coord">34.8286</td>
+        <td class="coord">134.6926</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">21</td>
+        <td class="name">相生</td>
+        <td>兵庫県</td>
+        <td class="addr">兵庫県相生市相生</td>
+        <td class="coord">34.8014</td>
+        <td class="coord">134.4694</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">22</td>
+        <td class="name">岡山</td>
+        <td>岡山県</td>
+        <td class="addr">岡山県岡山市北区駅元町</td>
+        <td class="coord">34.6664</td>
+        <td class="coord">133.9189</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">23</td>
+        <td class="name">新倉敷</td>
+        <td>岡山県</td>
+        <td class="addr">岡山県倉敷市玉島阿賀崎</td>
+        <td class="coord">34.5850</td>
+        <td class="coord">133.7256</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">24</td>
+        <td class="name">福山</td>
+        <td>広島県</td>
+        <td class="addr">広島県福山市三之丸町</td>
+        <td class="coord">34.4858</td>
+        <td class="coord">133.3628</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">25</td>
+        <td class="name">新尾道</td>
+        <td>広島県</td>
+        <td class="addr">広島県尾道市石畦町</td>
+        <td class="coord">34.4128</td>
+        <td class="coord">133.1667</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">26</td>
+        <td class="name">三原</td>
+        <td>広島県</td>
+        <td class="addr">広島県三原市城町一丁目</td>
+        <td class="coord">34.3958</td>
+        <td class="coord">133.0789</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">27</td>
+        <td class="name">東広島</td>
+        <td>広島県</td>
+        <td class="addr">広島県東広島市西条町寺家</td>
+        <td class="coord">34.4319</td>
+        <td class="coord">132.7969</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">28</td>
+        <td class="name">広島</td>
+        <td>広島県</td>
+        <td class="addr">広島県広島市南区松原町</td>
+        <td class="coord">34.3978</td>
+        <td class="coord">132.4753</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">29</td>
+        <td class="name">新岩国</td>
+        <td>山口県</td>
+        <td class="addr">山口県岩国市御庄</td>
+        <td class="coord">34.1489</td>
+        <td class="coord">132.1508</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">30</td>
+        <td class="name">徳山</td>
+        <td>山口県</td>
+        <td class="addr">山口県周南市御幸通り</td>
+        <td class="coord">34.0490</td>
+        <td class="coord">131.8069</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">31</td>
+        <td class="name">新山口</td>
+        <td>山口県</td>
+        <td class="addr">山口県山口市小郡令和一丁目</td>
+        <td class="coord">34.0989</td>
+        <td class="coord">131.5628</td>
+        <td class="mark no">×</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">32</td>
+        <td class="name">厚狭</td>
+        <td>山口県</td>
+        <td class="addr">山口県山陽小野田市大字南野田</td>
+        <td class="coord">34.1214</td>
+        <td class="coord">131.2372</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">33</td>
+        <td class="name">新下関</td>
+        <td>山口県</td>
+        <td class="addr">山口県下関市秋根南町</td>
+        <td class="coord">34.0339</td>
+        <td class="coord">130.9483</td>
+        <td class="mark no">×</td>
+        <td class="mark some">△</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">34</td>
+        <td class="name">小倉</td>
+        <td>福岡県</td>
+        <td class="addr">福岡県北九州市小倉北区浅野一丁目</td>
+        <td class="coord">33.8867</td>
+        <td class="coord">130.8825</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      <tr>
+        <td class="num">35</td>
+        <td class="name">博多</td>
+        <td>福岡県</td>
+        <td class="addr">福岡県福岡市博多区博多駅中央街1-1</td>
+        <td class="coord">33.5897</td>
+        <td class="coord">130.4208</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="mark yes">○</td>
+        <td class="line">山陽新幹線</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <footer>
+    停車パターンは列車・時間帯により異なる場合がある一般的な概要です（2026年7月時点）。正確な時刻表はJR公式サイトをご確認ください。<br>
+    <a href="./新幹線_東京-博多_駅一覧.xlsx">Excelファイルをダウンロード</a>
+  </footer>
+</div>
+</body>
+</html>
